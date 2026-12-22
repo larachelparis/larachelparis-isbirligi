@@ -571,7 +571,7 @@ html[data-brand='larachel'] ::selection { background: #dce8ef; color: #1a2233; }
    Mineaderm'in lacivert bölmeli düzeninden bilerek farklı. */
 .lr-auth { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: #fff; }
 .lr-visual { position: relative; min-height: 62vh; overflow: hidden; background: #2b2e33; color: #fff; isolation: isolate; }
-.lr-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; z-index: -2; }
+.lr-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; z-index: -2; }
 .lr-veil { position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(20,24,34,.45) 0%, rgba(20,24,34,0) 26%, rgba(20,24,34,0) 48%, rgba(16,20,30,.82) 100%); }
 .lr-logo { position: absolute; top: 22px; left: 22px; height: 30px; width: auto; filter: brightness(0) invert(1); }
