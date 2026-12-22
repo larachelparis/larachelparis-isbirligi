@@ -434,3 +434,6 @@ tr:last-child td{border-bottom:none}
 .del-table th,.del-table td{text-align:left;padding:9px 12px;border-bottom:1px solid #f5f5f4;white-space:nowrap}
 .del-table td:last-child{white-space:normal;min-width:180px}
 .del-table th{font-size:12px;color:#78716c;font-weight:600}
+/* La Rachel (NEXT_PUBLIC_BRAND=larachel): larachelparis.com yazı tipi */
+html[data-brand='larachel'] body{font-family:var(--font-brand),'Instrument Sans',system-ui,sans-serif}
+html[data-brand='larachel'] input,html[data-brand='larachel'] select,html[data-brand='larachel'] textarea,html[data-brand='larachel'] button{font-family:inherit}

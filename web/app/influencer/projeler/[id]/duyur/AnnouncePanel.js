@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { uploadPanelImage } from '../../../../../lib/uploadImage';
 import { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { sendAnnouncementTest, sendAnnouncementChunk, releaseStuckAnnouncements } from '../../../groupActions';
@@ -66,13 +67,10 @@ export default function AnnouncePanel({ campaign, groups, people, logs, keyConfi
   const uploadImage = async (file) => {
     if (!file) return;
     if (!/^image\/(jpeg|png|gif|webp)$/.test(file.type)) { setImageErr('Yalnız JPG, PNG, GIF ya da WebP yüklenebilir.'); return; }
-    if (file.size > 3 * 1024 * 1024) { setImageErr('Görsel 3 MB’den küçük olmalı; e-postada büyük görsel geç açılır.'); return; }
+    if (file.size > 25 * 1024 * 1024) { setImageErr('Görsel 25 MB’den küçük olmalı.'); return; }
     setUploading(true); setImageErr('');
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const r = await fetch('/api/trendyol/upload-image', { method: 'POST', body: fd });
-      const d = await r.json();
+      const d = await uploadPanelImage(file);
       if (d.url) setImage(d.url); else setImageErr(d.error || 'Yüklenemedi');
     } catch (e) { setImageErr(String(e.message || e)); }
     setUploading(false);

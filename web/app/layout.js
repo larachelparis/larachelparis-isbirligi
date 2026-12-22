@@ -1,3 +1,4 @@
+import { Instrument_Sans } from 'next/font/google';
 import './globals.css';
 import { createClient } from '../lib/supabase/server';
 import LogoutButton from './LogoutButton';
@@ -5,6 +6,9 @@ import BrandLogo from './BrandLogo';
 import NavIcon from './NavIcon';
 import NavLink from './NavLink';
 import { BRAND, INFLUENCER_ONLY } from '../lib/brand';
+
+// La Rachel: larachelparis.com ile aynı yazı tipi.
+const brandFont = Instrument_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-brand' });
 
 export const metadata = INFLUENCER_ONLY
   ? { title: `${BRAND.name} iş birliği yönetimi`, description: 'İçerik üreticisi iş birliği yönetim paneli', robots: { index: false, follow: false }, icons: { icon: BRAND.favicon } }
@@ -37,7 +41,7 @@ export default async function RootLayout({ children }) {
   }
 
   return (
-    <html lang="tr">
+    <html lang="tr" data-brand={BRAND.key} className={BRAND.key === 'larachel' ? brandFont.variable : undefined}>
       <body>
         {user ? (
           <div className="layout">

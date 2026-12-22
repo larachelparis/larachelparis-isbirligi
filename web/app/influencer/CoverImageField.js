@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { uploadPanelImage } from '../../lib/uploadImage';
 
 // Proje formu "Kapak görseli": adres yazılabilir ya da bilgisayardan yüklenir
 // (panelin ortak görsel deposu product-images; herkese açık adres döner). Form alanı adı: cover_image.
@@ -17,13 +18,10 @@ export default function CoverImageField({ initial = '' }) {
   const upload = async (file) => {
     if (!file) return;
     if (!/^image\/(jpeg|png|gif|webp)$/.test(file.type)) { setErr('Yalnız JPG, PNG, GIF ya da WebP yüklenebilir.'); return; }
-    if (file.size > 5 * 1024 * 1024) { setErr('Görsel 5 MB’den küçük olmalı.'); return; }
+    if (file.size > 25 * 1024 * 1024) { setErr('Görsel 25 MB’den küçük olmalı.'); return; }
     setBusy(true); setErr('');
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const r = await fetch('/api/trendyol/upload-image', { method: 'POST', body: fd });
-      const d = await r.json();
+      const d = await uploadPanelImage(file);
       if (d.url) { setUrl(d.url); setBroken(false); } else setErr(d.error || 'Yüklenemedi');
     } catch (e) { setErr(String(e.message || e)); }
     setBusy(false);
