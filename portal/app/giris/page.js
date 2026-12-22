@@ -50,6 +50,66 @@ export default function Giris() {
     if (error) setError(error.message);
   }
 
+  if (BRAND.key === 'larachel') {
+    return (
+      <main className="lr-auth">
+        <section className="lr-visual" aria-label={BRAND.name}>
+          <img className="lr-photo" src="/larachel-giris.jpg" alt="" />
+          <div className="lr-veil" aria-hidden="true" />
+          <img className="lr-logo" src={BRAND.logo} alt={BRAND.name} width={BRAND.logoW} height={BRAND.logoH} />
+          <div className="lr-copy">
+            <span className="lr-eyebrow">İçerik üreticisi programı</span>
+            <h1>Bakımını anlat,<br /><em>ışıltını paylaş.</em></h1>
+            <p>Saç ve cilt bakımını içtenlikle anlatan üreticilerle çalışıyoruz.</p>
+          </div>
+        </section>
+
+        <section className="lr-panel" aria-labelledby="giris-baslik">
+          <div className="lr-card">
+            <span className="lr-kicker">La Rachel Paris · İş birliği</span>
+            <h2 id="giris-baslik">Hoş geldin</h2>
+            <p className="muted">E-posta adresini yaz, sana tek kullanımlık bir giriş kodu gönderelim. Şifre gerekmez.</p>
+              {step === 'email' ? (
+                <form className="form" onSubmit={sendCode}>
+                  <label className="field">
+                    <span>E-posta</span>
+                    <input type="email" required autoComplete="email" inputMode="email"
+                      value={email} onChange={(e) => setEmail(e.target.value)} />
+                  </label>
+                  {error && <p className="msg err" role="alert">{error}</p>}
+                  <button className="btn" disabled={busy}>{busy ? 'Gönderiliyor…' : 'Giriş kodu gönder'}</button>
+                  {GOOGLE && <button type="button" className="btn ghost" onClick={google}>Google ile giriş yap</button>}
+                </form>
+              ) : (
+                <form className="form" onSubmit={verify}>
+                  <p className="msg ok">{email} adresine bir giriş e-postası gönderdik. İçindeki kodu gir ya da bağlantıya tıkla.</p>
+                  <label className="field">
+                    <span>Giriş kodu</span>
+                    <input className="code-input" required inputMode="numeric" autoComplete="one-time-code" maxLength={8} autoFocus
+                      value={code} onChange={(e) => setCode(e.target.value)} />
+                  </label>
+                  {error && <p className="msg err" role="alert">{error}</p>}
+                  <button className="btn" disabled={busy}>{busy ? 'Kontrol ediliyor…' : 'Giriş yap'}</button>
+                  <button type="button" className="link" onClick={() => { setStep('email'); setCode(''); setError(''); }}>
+                    Farklı bir e-posta kullan
+                  </button>
+                </form>
+              )}
+
+              <p className="small muted" style={{ marginTop: 24 }}>
+                Giriş yaparak <Link href="/aydinlatma">aydınlatma metnini</Link> okuduğunu kabul edersin.
+              </p>
+          </div>
+          <ol className="lr-steps" aria-label="Nasıl çalışır">
+            <li><i>I</i><span><b>Projeye başvur</b>Sana uyan iş birliğini seç.</span></li>
+            <li><i>II</i><span><b>Ürün kapında</b>Onaydan sonra kargoya veririz.</span></li>
+            <li><i>III</i><span><b>İçeriğini paylaş</b>Brief’e göre üret, bizimle paylaş.</span></li>
+          </ol>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="auth">
       <header className="auth-brand">
