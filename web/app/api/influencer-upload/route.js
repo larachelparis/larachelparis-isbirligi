@@ -23,20 +23,26 @@ function parseCSV(text) {
 const wf = (s) => String(s ?? '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]|\u0000/g, '');
 // Primy dışa aktarımı sütun adlarını değiştirdi (eski: "Text 2", yeni: "Instagram takipçi") — ikisini de tanı.
 const COLS = {
-  id: ['Id'], sub: ['Submitted'], email: ['Email'], phone: ['Phone'], fn: ['First name'], ln: ['Last name'], msg: ['Message'],
-  igh: ['Instagram', 'Text'], igf: ['Instagram takipçi', 'Text 2'], tth: ['Tiktok', 'Text 4'], ttf: ['Tiktok takipçi', 'Text 5'],
-  yth: ['Youtube', 'Text 3'], ytf: ['Youtube takipçi', 'Text 8'],
+  // La Rachel formu: "Full name", "Instagram hesabı", "Tik tok kullanıcı adı", "Kısa açıklama" vb.
+  id: ['Id'], sub: ['Submitted'], email: ['Email'], phone: ['Phone'], fn: ['First name', 'Full name'], ln: ['Last name'], msg: ['Message', 'Kısa açıklama'],
+  igh: ['Instagram', 'Instagram hesabı', 'Text'], igf: ['Instagram takipçi', 'Instagram takipçi sayısı 2', 'Instagram takipçi sayısı', 'Text 2'],
+  tth: ['Tiktok', 'Tik tok kullanıcı adı', 'Text 4'], ttf: ['Tiktok takipçi', 'Tik tok takipçi sayısı', 'Text 5'],
+  yth: ['Youtube', 'Youtube kanalı', 'Text 3'], ytf: ['Youtube takipçi', 'Text 8'], birthday: ['Birthday'], affiliate: ['Single choice'],
   content: ['İçerik türü', 'Multiple choice'], skin: ['Cilt tipi', 'Multiple choice 2'], hair: ['Saç tipi', 'Multiple choice 4'],
-  collab: ['İşbirliği şekli', 'Multiple choice 3'], num: ['İçerik paylaşma süresi', 'Number'],
-  prev: ['Önceki kozmetik firmaları', 'Text 9'], wanted: ['Talep edilen ürünler', 'Text 10'], addr: ['Adres', 'Text 11'],
+  collab: ['İşbirliği şekli', 'İşlbirliği şekli', 'Multiple choice 3'], num: ['İçerik paylaşma süresi', 'Number'],
+  prev: ['Önceki kozmetik firmaları', 'Çalışılan markalar', 'Text 9'], wanted: ['Talep edilen ürünler', 'Text 10'], addr: ['Adres', 'Address line1', 'Text 11'],
   // İçerik kullanım / reklam izni (eski "Multiple choice N" dışa aktarımlarında bu sorular yoktu)
-  usage: ['Onay'], ads: ['Reklam onayı'],
+  usage: ['Onay', 'İzin onay'], ads: ['Reklam onayı'],
 };
 const PERM_FIELDS = ['usage_permission', 'ads_permission'];
-const numv = (s) => { const d = String(s || '').replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : null; };
+// Birden çok hesap yazılmışsa (alt alta) ilk satırdaki sayı alınır; "13,600" / "6.133" binlik ayracıdır.
+const firstLine = (s) => String(s || '').split(/\r?\n/).map((x) => x.trim()).find(Boolean) || '';
+const numv = (s) => { const d = firstLine(s).replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : null; };
+const lines = (s) => String(s || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+const yesNo = (s) => { const t = String(s || '').trim().toLocaleLowerCase('tr'); return t === 'evet' ? true : t === 'hayır' || t === 'hayir' ? false : null; };
 const clean = (s) => { const t = String(s || '').trim().replace(/^-+$/, '').trim(); return t || null; };
 const handle = (s) => {
-  s = String(s || '').trim(); if (!s || s === '-') return null;
+  s = firstLine(s); if (!s || s === '-') return null;
   const m = s.match(/(?:instagram\.com|tiktok\.com)\/@?([A-Za-z0-9._]+)/);
   return m ? m[1] : s.replace(/^@/, '').slice(0, 60);
 };
@@ -61,15 +67,21 @@ export async function POST(req) {
     const g = (r, i) => (i >= 0 ? wf(r[i]) : '');
     const out = rows.slice(1).filter((r) => r.length > 3 && (g(r, col.email) || g(r, col.id))).map((r) => {
       let sub = null; const sd = new Date(g(r, col.sub)); if (!isNaN(sd)) sub = sd.toISOString();
+      // İkinci (ve sonraki) Instagram hesapları mesajın başına not olarak eklenir.
+      const igs = lines(g(r, col.igh)), igfs = lines(g(r, col.igf));
+      const extra = igs.slice(1).map((h, i) => `Diğer Instagram hesabı: @${handle(h)}${igfs[i + 1] ? ` (${igfs[i + 1]} takipçi)` : ''}`);
+      const msg = [...extra, clean(g(r, col.msg)) || ''].filter(Boolean).join('\n');
+      const bd = /^\d{4}-\d{2}-\d{2}$/.test(g(r, col.birthday).trim()) ? g(r, col.birthday).trim() : null;
       return {
         tenant_id: tenant, submission_id: clean(g(r, col.id)), submitted_at: sub,
         full_name: clean(`${g(r, col.fn)} ${g(r, col.ln)}`), email: clean(g(r, col.email)), phone: clean(g(r, col.phone)),
         ig_handle: handle(g(r, col.igh)), ig_followers: numv(g(r, col.igf)), tt_handle: handle(g(r, col.tth)), tt_followers: numv(g(r, col.ttf)),
         content_types: clean(g(r, col.content)), skin_types: clean(g(r, col.skin)), hair_types: clean(g(r, col.hair)),
-        collab_model: clean(g(r, col.collab)), experience: numv(g(r, col.num)), message: wf((clean(g(r, col.msg)) || '').slice(0, 500)),
+        collab_model: clean(g(r, col.collab)), experience: numv(g(r, col.num)), message: wf(msg.slice(0, 500)),
         prev_brands: clean(g(r, col.prev)), wanted_products: clean(g(r, col.wanted)),
         address: clean(g(r, col.addr)), yt_handle: clean(g(r, col.yth)), yt_followers: numv(g(r, col.ytf)),
-        usage_permission: clean(g(r, col.usage))?.slice(0, 120) ?? null, ads_permission: clean(g(r, col.ads))?.slice(0, 120) ?? null,
+        usage_permission: clean(g(r, col.usage))?.slice(0, 120) ?? null,
+        ...(bd ? { birthday: bd } : {}), ...(yesNo(g(r, col.affiliate)) !== null ? { has_affiliate: yesNo(g(r, col.affiliate)) } : {}), ads_permission: clean(g(r, col.ads))?.slice(0, 120) ?? null,
       };
     });
     // Sadece YENİ başvuruları ekle — mevcutların üzerine yazma (istatistik/fotoğraf korunsun)
