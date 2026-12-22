@@ -1,0 +1,38 @@
+# İçerik üreticilerinin Instagram istatistikleri (takipçi, ort. beğeni/izlenme, etkileşim oranı).
+# Her gün yalnız istatistiği hiç çekilmemiş (yeni) kişiler, her pazartesi herkes güncellenir.
+# Gerekli repo secrets: SUPABASE_SERVICE_ROLE_KEY, APIFY_TOKEN.
+name: Influencer istatistikleri
+on:
+  schedule:
+    - cron: '30 4 * * *'   # her gün 07:30 (TR): yalnız yeni kişiler
+    - cron: '0 5 * * 1'    # pazartesi 08:00 (TR): herkes
+  workflow_dispatch:
+    inputs:
+      only_missing:
+        description: 'Yalnız istatistiği hiç çekilmemiş kişiler'
+        type: boolean
+        default: true
+concurrency: influencer-stats
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_URL: https://afeomzcbkvvfgziutpsw.supabase.co
+      TENANT_ID: c84b60d0-9d55-4ac4-a0fa-254f37506c4a
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: İstatistikleri çek
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.only_missing }}" != "true" ]; then
+            python backend/sync_influencer_stats.py
+          elif [ "${{ github.event.schedule }}" = "0 5 * * 1" ]; then
+            python backend/sync_influencer_stats.py
+          else
+            python backend/sync_influencer_stats.py --only-missing
+          fi
