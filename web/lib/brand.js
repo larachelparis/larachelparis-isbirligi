@@ -18,6 +18,16 @@ const BRANDS = {
     handle: '@mineaderm',
     requestForm: 'https://mineaderm.com/pages/isbirligi-talep-sayfasi',
     mailFrom: 'mineaderm iş birliği <isbirligi@mineaderm.com>',
+    // AI metinlerinde (brief, isterler, senaryo) uyulacak marka kuralları.
+    aiRules: `- YASAK iddialar: "eczacı formülü / eczacı geliştirdi / eczacı imzalı" ASLA yazılmaz. Tedavi/iyileştirme vaadi yok ("akneyi tedavi eder" yerine "akne eğilimli ciltler için"). Kullanılabilir dil: dermatolog onaylı, dermokozmetik, klinik test edilmiş.
+- PDRN ürünlerinde somon DNA'sı, kaynak ülke, okunuş ya da "insanda var mı" gibi bilgiler YAZILMAZ.`,
+    // Form örnekleri (placeholder).
+    ex: {
+      product: 'Hydraglow Mist', goal: 'PDRN lansman duyurusu', note: 'mist moment vurgusu, kod: MINE15',
+      title: 'PDRN Serum — Reels iş birliği', aiNote: 'lansman, indirim kodu MINE15, kış rutini',
+      moment: 'kullanım anı "mist moment"',
+      donts: '“eczacı formülü” gibi ifadeler kullanılmaz; “dermatolog onaylı”, “dermokozmetik” kullanılabilir.',
+    },
     legal: {
       company: 'AKS Kozmetik Tarım Ürünleri Kimya Gıda Temizlik Maddeleri İnşaat Sanayi İç ve Dış Ticaret Ltd. Şti.',
       address: 'Saray Mah. 86. Cad. No:1, 06980 Kahramankazan / Ankara',
@@ -39,6 +49,16 @@ const BRANDS = {
     handle: '@larachelparis',
     requestForm: '',
     mailFrom: 'La Rachel Paris iş birliği <isbirligi@larachelparis.com>',
+    aiRules: `- Tedavi/iyileştirme vaadi YOK: "saç dökülmesini durdurur / tedavi eder" yerine "dökülmeye karşı bakım desteği", "dökülme eğilimli saçlar için" gibi bakım dili kullanılır. "Kesin sonuç", "mucize", "%100", "kalıcı" gibi abartı yok.
+- Ürün bilgisinde geçmeyen sertifika, test, onay ("dermatolog onaylı", "klinik test edilmiş" vb.), içerik oranı ya da süre UYDURULMAZ; ürün bilgisinde varsa (ör. %3 Procapil) aynen kullanılır.
+- Parfümlerde notalar yalnız ürün bilgisinden alınır; kalıcılık için saat vaadi verilmez.
+- Önce/sonra karşılaştırmasında filtre ya da düzenleme kullanılmaz; sonuçlar kişiden kişiye değişebilir denir.`,
+    ex: {
+      product: '%3 Procapil Saç Serumu', goal: 'dökülmeye karşı bakım rutini tanıtımı', note: 'şampuan + serum rutini, sabah/akşam kullanım anı',
+      title: 'Procapil Saç Serumu — Reels iş birliği', aiNote: 'lansman, kampanya dönemi, kış saç bakımı rutini',
+      moment: 'serumun saç derisine uygulanma anı',
+      donts: '“saç dökülmesini durdurur / tedavi eder” gibi vaatler kullanılmaz; “dökülmeye karşı bakım desteği” kullanılabilir.',
+    },
     legal: {
       company: 'La Rachel Kozmetik Sanayi ve Ticaret Ltd. Şti.',
       address: 'Dokuz Eylül Mah. 316/2. Sokak No:2/1, 35410 Gaziemir / İzmir',

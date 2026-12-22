@@ -1,5 +1,5 @@
-/* mineaderm iş birliği portalı.
-   Palet ve yazı tipi mineaderm.com'dan (lacivert, turkuaz, kırmızı vurgu, DM Sans);
+/* İş birliği portalı.
+   Varsayılan palet ve yazı tipi (lacivert, turkuaz, kırmızı vurgu, DM Sans);
    uygulama kabuğu ve ana sayfa yapısı Kolaj marka panelinden uyarlandı (bkz. DESIGN.md). */
 :root {
   --navy: #0b2f54;

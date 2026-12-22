@@ -7,7 +7,7 @@ import {
   ORDERABLE, REQUIRED_SCOPE, buildOrderCall, defaultShipping, provinceName, resolveLines, sanitizeShipping, validateShipping,
 } from '../../lib/influencerOrder';
 
-// Onaylı başvuru → mineaderm Shopify mağazasında influencer paketi siparişi.
+// Onaylı başvuru → markanın kendi Shopify mağazasında (SHOPIFY_SHOP) influencer paketi siparişi.
 // Bu dosya CANLI mağazaya yazar. Kurallar:
 //  - Onay tek başına sipariş açmaz; yalnız panelde önizleme görülüp "oluştur"a basılınca çalışır.
 //  - Başvuru başına tek sipariş: oluşturmadan önce satır veritabanında 'creating' olarak ayrılır.

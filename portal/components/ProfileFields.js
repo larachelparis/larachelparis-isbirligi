@@ -1,5 +1,5 @@
 import { BRAND } from '../lib/brand';
-// Kayıt ve profil formlarının ortak alanları. mineaderm.com iş birliği talep formuyla aynı bilgiler.
+// Kayıt ve profil formlarının ortak alanları. Markanın iş birliği talep formuyla aynı bilgiler.
 // me yoksa boş form. Seçenek metinleri paneldeki mevcut kayıtlarla aynı tutulur (virgülle birleşir).
 
 const CONTENT = ['Instagram Reels', 'Instagram Post', 'Instagram Story', 'TikTok Post', 'Youtube Video', 'Youtube Shorts', 'Platformlarda Canlı Yayın'];

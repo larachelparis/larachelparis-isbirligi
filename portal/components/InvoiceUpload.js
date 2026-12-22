@@ -6,7 +6,7 @@ import { createClient } from '../lib/supabase/client';
 import { addInvoice } from '../app/actions';
 import { PAID_NOTICE } from '../lib/notices';
 
-// Ücretli projede fatura yükleme (yalnız PDF, en çok 10 MB). Dosya özel depoya gider; yalnız sen ve mineaderm görür.
+// Ücretli projede fatura yükleme (yalnız PDF, en çok 10 MB). Dosya özel depoya gider; yalnız sen ve marka ekibi görür.
 const BUCKET = 'application-files';
 const MAX = 10 * 1024 * 1024;
 const tarih = (d) => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }).format(new Date(d));

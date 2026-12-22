@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { BRAND } from '../../lib/brand';
 
 const inS = { padding: '7px 9px', borderRadius: 7, border: '1px solid #e7e5e4', fontSize: 13 };
 
@@ -59,8 +60,8 @@ export default function BriefGenerator({ productTitles = [] }) {
       {open && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input list="briefprods" value={products} onChange={(e) => setProducts(e.target.value)} placeholder="Ürün(ler) — ör. Hydraglow Mist" required style={{ ...inS, flex: '2 1 220px' }} />
-            <input value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Hedef — ör. PDRN lansman duyurusu" style={{ ...inS, flex: '2 1 200px' }} />
+            <input list="briefprods" value={products} onChange={(e) => setProducts(e.target.value)} placeholder={`Ürün(ler) — ör. ${BRAND.ex.product}`} required style={{ ...inS, flex: '2 1 220px' }} />
+            <input value={goal} onChange={(e) => setGoal(e.target.value)} placeholder={`Hedef — ör. ${BRAND.ex.goal}`} style={{ ...inS, flex: '2 1 200px' }} />
             <select value={format} onChange={(e) => setFormat(e.target.value)} style={inS}>
               <option>Instagram Reels + Story</option>
               <option>TikTok video</option>
@@ -70,7 +71,7 @@ export default function BriefGenerator({ productTitles = [] }) {
             </select>
           </div>
           <datalist id="briefprods">{productTitles.map((t) => <option key={t} value={t} />)}</datalist>
-          <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Ek not (ops.) — ör. mist moment vurgusu, kod: MINE15" style={inS} />
+          <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={`Ek not (ops.) — ör. ${BRAND.ex.note}`} style={inS} />
           <div>
             <button onClick={generate} disabled={busy || !products.trim()}
               style={{ padding: '7px 16px', borderRadius: 8, border: 'none', background: busy || !products.trim() ? '#d6d3d1' : '#7c3aed', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>

@@ -68,8 +68,8 @@ export function buildAnnouncement({ campaign, subject, intro, name, unsubUrl, im
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6f8;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #dde5ea;border-radius:3px;font-family:'DM Sans',Arial,Helvetica,sans-serif;color:${BRAND.color};">
 <tr><td style="padding:22px 28px 14px;border-bottom:2px solid ${BRAND.accent2};">
-  <div style="font-size:22px;font-weight:700;letter-spacing:.5px;color:${BRAND.color};">${BRAND.name}</div>
-  <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${BRAND.accent2};margin-top:2px;">iş birliği</div>
+  <img src="${LOGO_URL}" width="150" alt="${BRAND.name}" style="display:block;width:150px;height:auto;border:0;">
+  <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${BRAND.accent2};margin-top:8px;">iş birliği</div>
 </td></tr>
 <tr><td style="padding:24px 28px 8px;font-size:15px;line-height:1.6;color:#22384d;">
   <p style="margin:0 0 12px;">${esc(hello)}</p>

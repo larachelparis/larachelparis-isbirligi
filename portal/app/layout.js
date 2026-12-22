@@ -2,7 +2,7 @@ import { DM_Sans, Instrument_Sans, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { BRAND } from '../lib/brand';
 
-// mineaderm.com ile aynı yazı tipi. latin-ext: Türkçe karakterler.
+// Varsayılan marka yazı tipi (La Rachel için ayrıca Instrument Serif). latin-ext: Türkçe karakterler.
 const dmSans = DM_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-dm' });
 // La Rachel: larachelparis.com ile aynı yazı tipi.
 const instrument = Instrument_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-brand' });

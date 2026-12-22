@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { BRAND } from '../../lib/brand';
 
 // Proje formu: seçilen ürünlere göre isterleri (içerik, aranan profil, brief) AI ile doldurur.
 // Form alanları kontrolsüz (defaultValue) olduğu için değerler doğrudan forma yazılır;
@@ -76,7 +77,7 @@ export default function AiRequirementsFill() {
     <div ref={ref} style={{ display: 'grid', gap: 8, padding: '10px 12px', borderRadius: 8, border: '1px solid #ddd6fe', background: '#f5f3ff' }}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         <input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500}
-          placeholder="AI'ya ek not (isteğe bağlı) — ör. lansman, indirim kodu MINE15, kış rutini"
+          placeholder={`AI'ya ek not (isteğe bağlı) — ör. ${BRAND.ex.aiNote}`}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); run(); } }}
           style={{ flex: '1 1 260px', padding: '7px 9px', borderRadius: 8, border: '1px solid #e7e5e4', fontSize: 13, fontFamily: 'inherit', background: '#fff' }} />
         <button type="button" onClick={run} disabled={busy}

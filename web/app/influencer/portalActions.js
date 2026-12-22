@@ -5,7 +5,7 @@ import { createClient } from '../../lib/supabase/server';
 import { APP_STATUSES, PAYMENT_STATUSES } from './portalLabels';
 import { CTA_GOALS } from './scriptTemplate';
 
-// Influencer portalının (isbirligi.mineaderm.com) yönetim aksiyonları.
+// Influencer portalının (BRAND.portalHost) yönetim aksiyonları.
 // Hiçbiri e-posta göndermez: bildirimler ayrı, elle onaylı gönderim adımıyla çıkar.
 
 async function ctx() {

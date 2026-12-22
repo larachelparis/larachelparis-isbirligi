@@ -1,7 +1,7 @@
 import { BRAND } from './brand';
 // Resend HTTP API ile tekil e-posta gönderimi (yalnız sunucu tarafı).
-// Anahtar: RESEND_API_KEY ortam değişkeni (Vercel > project-3t4cf > Environment Variables).
-// Alan adı mineaderm.com Resend'de doğrulanmış; gönderen isbirligi@mineaderm.com.
+// Anahtar: RESEND_API_KEY ortam değişkeni (markanın kendi Vercel projesinde).
+// Gönderen: RESEND_FROM verilmezse markanın mailFrom adresi (lib/brand.js).
 
 export const RESEND_FROM = process.env.RESEND_FROM || BRAND.mailFrom;
 export const RESEND_REPLY_TO = process.env.RESEND_REPLY_TO || BRAND.email;

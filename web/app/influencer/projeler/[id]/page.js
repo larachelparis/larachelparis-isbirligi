@@ -74,7 +74,7 @@ export default async function ProjeForm({ params }) {
         <div className="card">
           <h2 style={h2}>Genel</h2>
           <div style={{ display: 'grid', gap: 12 }}>
-            <Field label="Başlık" name="title" c={c} required maxLength={160} placeholder="Örn. PDRN Serum — Reels iş birliği" />
+            <Field label="Başlık" name="title" c={c} required maxLength={160} placeholder={`Örn. ${BRAND.ex.title}`} />
             <div style={lbl}>
               Gönderilecek ürünler
               <span style={{ fontWeight: 400, color: '#78716c' }}>Başvuru onaylanınca açılan Shopify siparişine bu ürünler bu adetlerle eklenir. İsterler bu ürünlere göre AI ile doldurulabilir.</span>
@@ -156,7 +156,7 @@ export default async function ProjeForm({ params }) {
             <Area label="Anlatılacak noktalar" name="brief" c={c} rows={6} />
             <Area label="Yapılacaklar" name="dos" c={c} />
             <Area label="Yapılmayacaklar" name="donts" c={c}
-              placeholder="Örn. “eczacı formülü” gibi ifadeler kullanılmaz; “dermatolog onaylı”, “dermokozmetik” kullanılabilir." />
+              placeholder={`Örn. ${BRAND.ex.donts}`} />
             <Field label="Etiket ve hashtag'ler" name="hashtags" c={c} placeholder={`${BRAND.handle} ${BRAND.handle.replace('@', '#')}`} />
           </div>
         </div>

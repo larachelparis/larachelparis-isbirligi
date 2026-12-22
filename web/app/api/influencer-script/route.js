@@ -20,8 +20,7 @@ Bölümler:
 - cta: kapanış cümlesi, seçilen CTA hedeflerine uygun, tek net eylem.
 
 KURALLAR:
-- YASAK iddialar: "eczacı formülü / eczacı geliştirdi / eczacı imzalı" ASLA yazılmaz. Tedavi/iyileştirme vaadi yok ("akneyi tedavi eder" yerine "akne eğilimli ciltler için"). Kullanılabilir dil: dermatolog onaylı, dermokozmetik, klinik test edilmiş.
-- PDRN ürünlerinde somon DNA'sı, kaynak ülke, okunuş ya da "insanda var mı" gibi bilgiler YAZILMAZ.
+${BRAND.aiRules}
 - Ürün bilgisinde olmayan içerik, oran ya da klinik sonuç UYDURMA. "Kesin sonuç", "mucize", "%100" gibi abartı yok.
 - Türkçe yaz, cümle düzeninde (yalnız ilk harf büyük). Emoji kullanma.
 - Önceki senaryo verilmişse ondan belirgin biçimde farklı bir açı ve farklı cümleler kullan; aynı hook fikrini tekrarlama.`;
