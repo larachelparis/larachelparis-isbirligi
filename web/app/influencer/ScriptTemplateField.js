@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { CTA_GOALS, SCRIPT_HELP } from './scriptTemplate';
+import { BRAND } from '../../lib/brand';
 
 // Proje formu "Senaryo" kartı: Hook / Hold / CTA alanları + CTA hedef çipleri + AI önerisi.
 // Alanlar kontrolsüz (defaultValue); AI değerleri doğrudan forma yazar, kayıt "Kaydet" ile olur.
@@ -78,7 +79,7 @@ export default function ScriptTemplateField({ c }) {
 
   return (
     <div ref={ref} style={{ display: 'grid', gap: 12 }}>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', padding: '10px 12px', borderRadius: 8, border: '1px solid #ddd6fe', background: '#f5f3ff' }}>
+      {BRAND.ai && <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', padding: '10px 12px', borderRadius: 8, border: '1px solid #ddd6fe', background: '#f5f3ff' }}>
         <span style={{ flex: '1 1 260px', fontSize: 12.5, color: '#57534e' }}>
           Ürünlere, brief'e ve seçtiğin CTA hedeflerine göre 3 hook seçeneği, orta bölüm akışı ve kapanış önerilir. Alanlar doluysa farklı açıdan yeni bir varyasyon yazılır.
         </span>
@@ -87,7 +88,7 @@ export default function ScriptTemplateField({ c }) {
           {busy ? 'Yazılıyor…' : hasAny ? 'Yeni varyasyon' : 'Senaryoyu AI ile öner'}
         </button>
         {msg && <span style={{ flexBasis: '100%', fontSize: 12.5, color: msg.err ? '#b91c1c' : '#15803d' }} role="status">{msg.text}</span>}
-      </div>
+      </div>}
 
       <label style={lbl}>
         Hook — açılış seçenekleri

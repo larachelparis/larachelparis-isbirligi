@@ -1,3 +1,4 @@
+import { BRAND } from '../../../lib/brand';
 import Link from 'next/link';
 import { createClient } from '../../../lib/supabase/server';
 import AppCard, { STEPS } from './AppCard';
@@ -254,7 +255,7 @@ export default async function Basvurular({ searchParams }) {
         </div>
       )}
 
-      {camp && <AiShortlist key={camp.id} campaignId={camp.id} initial={aiLatest} people={people} pendingCount={pendingCount} />}
+      {BRAND.ai && camp && <AiShortlist key={camp.id} campaignId={camp.id} initial={aiLatest} people={people} pendingCount={pendingCount} />}
 
       <FilterPanel options={options} total={stageCount} shown={apps.length} exportHref={`/influencer/basvurular/excel${exportQs.toString() ? `?${exportQs}` : ''}`} />
 

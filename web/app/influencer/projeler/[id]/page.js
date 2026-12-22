@@ -77,7 +77,7 @@ export default async function ProjeForm({ params }) {
             <Field label="Başlık" name="title" c={c} required maxLength={160} placeholder={`Örn. ${BRAND.ex.title}`} />
             <div style={lbl}>
               Gönderilecek ürünler
-              <span style={{ fontWeight: 400, color: '#78716c' }}>Başvuru onaylanınca açılan Shopify siparişine bu ürünler bu adetlerle eklenir. İsterler bu ürünlere göre AI ile doldurulabilir.</span>
+              <span style={{ fontWeight: 400, color: '#78716c' }}>Başvuru onaylanınca açılan Shopify siparişine bu ürünler bu adetlerle eklenir.{BRAND.ai ? ' İsterler bu ürünlere göre AI ile doldurulabilir.' : ''}</span>
               {shopifyError ? (
                 <div style={{ fontWeight: 400, fontSize: 13, color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '8px 10px' }}>
                   Shopify ürün listesi alınamadı: {shopifyError} Ürün seçimi şimdilik değiştirilemez; kayıtlı ürünler olduğu gibi kalır
@@ -87,7 +87,7 @@ export default async function ProjeForm({ params }) {
               ) : (
                 <CampaignProductPicker variants={variants} initial={c?.products || []} />
               )}
-              <AiRequirementsFill />
+              {BRAND.ai && <AiRequirementsFill />}
             </div>
             <Field label="Kısa açıklama" name="summary" c={c} maxLength={400} hint="Proje listesinde başlığın altında görünür." />
             <div style={lbl}>

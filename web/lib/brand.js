@@ -4,6 +4,7 @@
 const BRANDS = {
   mineaderm: {
     key: 'mineaderm',
+    ai: true, // AI brief / isterler / senaryo / aday önerisi düğmeleri
     name: 'mineaderm',
     site: 'mineaderm.com',
     portalHost: 'isbirligi.mineaderm.com',
@@ -35,6 +36,7 @@ const BRANDS = {
   },
   larachel: {
     key: 'larachel',
+    ai: false, // La Rachel: AI yok, brief/isterler/senaryo elle girilir
     name: 'La Rachel Paris',
     site: 'larachelparis.com',
     portalHost: 'isbirligi.larachelparis.com',

@@ -53,9 +53,9 @@ export default async function Influencer() {
         : <InfluencerBrowser influencers={list} products={prods || []} notesByInf={notesByInf} contentsByInf={contentsByInf}
             offerCampaigns={offerCampaigns || []} scores={scores} offeredIds={offeredIds} />}
 
-      <div style={{ marginTop: 20 }}>
+      {BRAND.ai && <div style={{ marginTop: 20 }}>
         <BriefGenerator productTitles={(prods || []).map((p) => (p.title || '').split('/')[0].trim()).slice(0, 60)} />
-      </div>
+      </div>}
       <p className="sub" style={{ marginTop: 8 }}>Kaynak: {BRAND.requestForm ? <>web formu (<a href={BRAND.requestForm} target="_blank" rel="noreferrer" style={{ color: '#2563eb' }}>iş birliği talep sayfası</a>), </> : null}portal kayıtları ve elle eklenenler. Etkileşim oranı bizim ölçümümüz: Instagram son gönderilerinin ortalama beğenisi ÷ takipçi.</p>
     </>
   );
